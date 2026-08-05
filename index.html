@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Metadatos y configuración básica -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Estilos CSS -->
+  <link rel="stylesheet" type="text/css" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="icon" type="image/x-icon" href="./assets/graficos/favicon.ico">
+  
+  <!-- Título de la página -->
+  <title>​Kami​ - Portfolio</title>
+</head>
+<body class="custom-cursor">
+
+  <div id="start-overlay">
+    <div id="start-text">ᴄʟɪᴄᴋ ʜᴇʀᴇ ᴛᴏ ꜱᴇᴇ ᴛʜᴇ ᴍᴏᴛɪᴏɴ ʙᴀʙʏ</div>
+  </div>
+
+  <!-- Terminal simuladora -->
+  <div id="terminal" class="custom-cursor">
+    <div id="terminal-header">
+      <div id="terminal-buttons">
+        <div class="terminal-button" id="close-button"></div> 
+        <div class="terminal-button" id="minimize-button"></div> 
+        <div class="terminal-button" id="maximize-button"></div> 
+      </div>
+    </div>
+    <div id="terminal-content">
+      <p id="terminal-text"></p> 
+    </div>
+  </div>
+  
+  <!-- Fondo de video -->
+  <div id="video-background">
+    <video loop preload="none" id="myVideo" muted></video>
+    <canvas id="particles"></canvas>
+
+    <!-- Tarjeta de perfil -->
+    <div id="blurred-box">
+      <span class="card-border" aria-hidden="true"></span>
+
+      <div class="location"><i class="fa-solid fa-location-dot"></i> Your Eyes</div>
+      <div class="localtime"><i class="fa-regular fa-clock"></i> <span id="local-time">--:--</span></div>
+
+      <div class="avatar">
+        <img src="./assets/graficos/me.jpg" alt="Profile Picture">
+      </div>
+
+      <div class="name-row">
+        <p id="username" class="username">​𝕂𝔸𝕄𝕀​</p>
+        <span class="badge" title="Verificado">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="m8.6 22.5l-1.9-3.2l-3.6-.8l.35-3.7L1 12l2.45-2.8l-.35-3.7l3.6-.8l1.9-3.2L12 2.95l3.4-1.45l1.9 3.2l3.6.8l-.35 3.7L23 12l-2.45 2.8l.35 3.7l-3.6.8l-1.9 3.2l-3.4-1.45l-3.4 1.45Zm2.35-6.95L16.6 9.9l-1.4-1.45l-4.25 4.25l-2.15-2.1L7.4 12l3.55 3.55Z"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="user-description">
+        <p id="user-description">ᴶᵁˢᵀ ᴬᴺᴼᵀᴴᴱᴿ ˢᴵᴰᴱ ᶜᴴᴬᴿᴬᶜᵀᴱᴿ ᵂᴵᵀᴴ ᴹᴬᴵᴺ ᶜᴴᴬᴿᴬᶜᵀᴱᴿ ᴰᴿᴱᴬᴹˢ</p>
+      </div>
+
+      <!-- Enlaces de redes sociales -->
+      <div class="links">
+        <a href="https://t.me/Arceus_am" target="_blank" data-tip="Telegram">
+          <i class="fab fa-telegram"></i>
+        </a>
+        <a href="https://github.com/arceus-am3" target="_blank" data-tip="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://www.instagram.com/kami_.am" target="_blank" data-tip="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://mail.google.com/mail/u/0/#inbox?compose=CllgCJZWxJlGwHkWJhbxXqpglPCtZzwfwHWcFTmGtcndzhFLsVzHMQVCDRRxslGTZzVbZhfnpvB" data-tip="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+        <a href="https://discord.com/users/1224766241391116338" target="_blank" data-tip="Discord">
+          <i class="fa-brands fa-discord"></i>
+        </a>
+      </div>
+
+      <div class="views">👁 <span id="view-count">0</span> views</div>
+    </div>
+  </div>
+
+  <!-- Reproductor de música / video -->
+  <div id="music-player">
+    <img id="mp-cover" src="./assets/graficos/me.jpg" alt="cover">
+    <div class="mp-info">
+      <div class="mp-title">​🇰​​🇦​​🇲​​🇮​</div>
+      <div class="mp-bar"><div class="mp-progress" id="mp-progress"></div></div>
+    </div>
+    <div class="mp-viz" id="mp-viz"></div>
+    <button id="mp-toggle" class="mp-btn" title="Play/Pausa"><i class="fa-solid fa-pause"></i></button>
+    <button id="mp-mute" class="mp-btn" title="Silenciar"><i class="fa-solid fa-volume-high"></i></button>
+  </div>
+  <div id="controls">
+    <button id="snow-toggle" title="Nieve">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="2" x2="22" y1="12" y2="12"/>
+        <line x1="12" x2="12" y1="2" y2="22"/>
+        <path d="m20 16-4-4 4-4"/>
+        <path d="m4 8 4 4-4 4"/>
+        <path d="m16 4-4 4-4-4"/>
+        <path d="m8 20 4-4 4 4"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Scripts de JavaScript -->
+  <script src="./assets/js/script.js"></script>
+</body>
+</html>
