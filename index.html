@@ -15,28 +15,11 @@
 </head>
 <body class="custom-cursor">
 
-  <div id="start-overlay">
-    <div id="start-text">ᴄʟɪᴄᴋ ʜᴇʀᴇ ᴛᴏ ꜱᴇᴇ ᴛʜᴇ ᴍᴏᴛɪᴏɴ ʙᴀʙʏ</div>
-  </div>
-
-  <!-- Terminal simuladora -->
-  <div id="terminal" class="custom-cursor">
-    <div id="terminal-header">
-      <div id="terminal-buttons">
-        <div class="terminal-button" id="close-button"></div> 
-        <div class="terminal-button" id="minimize-button"></div> 
-        <div class="terminal-button" id="maximize-button"></div> 
-      </div>
-    </div>
-    <div id="terminal-content">
-      <p id="terminal-text"></p> 
-    </div>
-  </div>
-  
   <!-- Fondo de video -->
   <div id="video-background">
-    <video loop preload="none" id="myVideo" muted></video>
-    <canvas id="particles"></canvas>
+    <video loop autoplay muted playsinline preload="metadata" id="myVideo">
+      <source src="./assets/graficos/video.mp4" type="video/mp4">
+    </video>
 
     <!-- Tarjeta de perfil -->
     <div id="blurred-box">
@@ -59,7 +42,7 @@
       </div>
 
       <div class="user-description">
-        <p id="user-description">ᴶᵁˢᵀ ᴬᴺᴼᵀᴴᴱᴿ ˢᴵᴰᴱ ᶜᴴᴬᴿᴬᶜᵀᴱᴿ ᵂᴵᵀᴴ ᴹᴬᴵᴺ ᶜᴴᴬᴿᴬᶜᵀᴱᴿ ᴰᴿᴱᴬᴹˢ</p>
+        <p id="user-description">𝗝𝗨𝗦𝗧 𝗔𝗡𝗢𝗧𝗛𝗘𝗥 𝗦𝗜𝗗𝗘 𝗖𝗛𝗔𝗥𝗔𝗖𝗧𝗘𝗥 𝗪𝗜𝗧𝗛 𝗠𝗔𝗜𝗡 𝗖𝗛𝗔𝗥𝗔𝗖𝗧𝗘𝗥 𝗗𝗥𝗘𝗔𝗠𝗦</p>
       </div>
 
       <!-- Enlaces de redes sociales -->
@@ -79,6 +62,9 @@
         <a href="https://discord.com/users/1224766241391116338" target="_blank" data-tip="Discord">
           <i class="fa-brands fa-discord"></i>
         </a>
+        <a href="https://anilist.co/user/arceus03/" target="_blank" rel="noreferrer" data-tip="AniList" aria-label="AniList profile">
+          <img class="anilist-icon" src="https://anilist.co/img/icons/icon.svg" alt="">
+        </a>
       </div>
 
       <div class="views">👁 <span id="view-count">0</span> views</div>
@@ -86,6 +72,44 @@
   </div>
 
   <!-- Reproductor de música / video -->
+  <section id="edits" class="edits-section">
+    <div class="section-heading">
+      <p class="section-kicker">KAMI ARCHIVE</p>
+      <h2></h2>
+      <p>Sample layout — later your Supabase edits will appear here.</p>
+    </div>
+    <div id="edit-grid" class="edit-grid" aria-live="polite"></div>
+    <nav class="pagination" aria-label="Edit pages">
+      <button class="page-button active" type="button" data-page="1">1</button>
+      <button class="page-button" type="button" data-page="2">2</button>
+      <button class="page-button" type="button" data-page="3">3</button>
+      <button id="next-page" class="next-page" type="button">Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    </nav>
+  </section>
+
+  <footer id="contact" class="contact-section">
+    <h2>About me</h2>
+    <div class="about-copy">
+      <p class="about-lead">Hey, I'm Kami! An Indian Anime Editor...</p>
+      <p>It's been a year since I started editing...</p>
+      <p>After Effects 2020 editing software. If you have any doubt or need any help, you can message me on Discord.</p>
+ 
+    </div>
+  </footer>
+
+  <div id="platform-modal" class="platform-modal" hidden>
+    <div class="platform-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close">×</button>
+      <p class="section-kicker">WATCH EDIT</p>
+      <h3 id="modal-title">Edit title</h3>
+      <p>Choose where you want to watch.</p>
+      <div class="platform-actions">
+        <a id="watch-instagram" href="https://instagram.com" target="_blank" rel="noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a id="watch-youtube" href="https://youtube.com" target="_blank" rel="noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a>
+      </div>
+    </div>
+  </div>
+
   <div id="music-player">
     <img id="mp-cover" src="./assets/graficos/me.jpg" alt="cover">
     <div class="mp-info">
@@ -94,22 +118,24 @@
     </div>
     <div class="mp-viz" id="mp-viz"></div>
     <button id="mp-toggle" class="mp-btn" title="Play/Pausa"><i class="fa-solid fa-pause"></i></button>
-    <button id="mp-mute" class="mp-btn" title="Silenciar"><i class="fa-solid fa-volume-high"></i></button>
+    <button id="mp-mute" class="mp-btn" title="Activar sonido" aria-label="Activar sonido"><i class="fa-solid fa-volume-xmark"></i></button>
   </div>
+
+  <!-- Audio button in the former snow-button position. -->
   <div id="controls">
-    <button id="snow-toggle" title="Nieve">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="2" x2="22" y1="12" y2="12"/>
-        <line x1="12" x2="12" y1="2" y2="22"/>
-        <path d="m20 16-4-4 4-4"/>
-        <path d="m4 8 4 4-4 4"/>
-        <path d="m16 4-4 4-4-4"/>
-        <path d="m8 20 4-4 4 4"/>
-      </svg>
+    <button id="sound-toggle" title="Activar sonido" aria-label="Activar sonido">
+      <i class="fa-solid fa-volume-xmark"></i>
     </button>
   </div>
 
+  <div id="time-control" aria-label="Current time">
+    <i class="fa-regular fa-clock"></i>
+    <span id="header-time">--:--:--</span>
+  </div>
+
   <!-- Scripts de JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/js/supabase-config.js"></script>
   <script src="./assets/js/script.js"></script>
 </body>
 </html>
