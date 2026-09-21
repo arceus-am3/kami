@@ -857,22 +857,24 @@ body {
 .edit-card { border: 0; border-radius: 0; overflow: hidden; background: transparent; box-shadow: none; cursor: pointer; text-align: left; padding: 0; color: inherit; transition: transform .2s ease; }
 .edit-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .edit-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,.42); }
-.edit-thumb { aspect-ratio: 16 / 9; position: relative; overflow: hidden; background: linear-gradient(135deg, #582ba8, #122d73 55%, #ec5447); }
-.edit-thumb > img { width: 100%; height: 100%; display: block; object-fit: cover; }
-.edit-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,.22), transparent 70%); }
+.edit-thumb { aspect-ratio: 16 / 9; position: relative; overflow: hidden; background: #050505; }
+.edit-thumb > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.edit-thumb-image { z-index: 1; object-fit: cover; transform: rotate(var(--thumbnail-rotation, 0deg)); transform-origin: center; }
+/* A 9:16 thumbnail rotated 90° becomes an exact 16:9 frame without crop or empty sides. */
+.edit-thumb-image.rotated-portrait { width: 56.25%; height: 177.7778%; inset: -38.8889% 21.875%; object-fit: cover; }
+.edit-thumb::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,.12), transparent 70%); pointer-events: none; }
 .edit-thumb span { position: absolute; left: 14px; bottom: 12px; z-index: 1; padding: 7px 9px; border-radius: 8px; background: rgba(0,0,0,.44); font-size: .68rem; letter-spacing: .11em; }
 .edit-thumb span { display: none; }
 .edit-actions { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; background: rgba(0,0,0,.68); opacity: 0; transition: opacity .2s ease; pointer-events: none; }
 .edit-card.links-visible .edit-actions { opacity: 1; pointer-events: auto; }
+.edit-card[data-has-links="false"] { cursor: default; }
 .edit-action-icons { display: flex; align-items: center; justify-content: center; gap: 16px; }
 .edit-platform { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.72); border-radius: 50%; color: #fff; text-decoration: none; font-size: 1.15rem; }
 .edit-platform:hover { color: #c9a9ff; border-color: #c9a9ff; }
-.no-link-message { margin: 0; color: rgba(255,255,255,.8); font-size: .7rem; }
-.no-link-message.hidden { display: none; }
 .edit-card:nth-child(2n) .edit-thumb { background: linear-gradient(135deg, #e82b78, #432b87 52%, #0d4567); }
 .edit-card:nth-child(3n) .edit-thumb { background: linear-gradient(135deg, #1a2549, #cc6036 52%, #f0c35a); }
 .edit-card-info { padding: 12px 4px 2px; text-align: center; }
-.edit-card-info h3 { margin: 0; font-size: 1.08rem; }
+.edit-card-info h3 { margin: 0; color: #fff; font-family: Arial, sans-serif; font-size: .96rem; font-weight: 500; line-height: 1.35; text-transform: none; white-space: pre-wrap; }
 .edit-card-info p { display: none; }
 
 .pagination { display: flex; align-items: center; justify-content: center; gap: 3px; margin-top: 24px; }
@@ -888,7 +890,7 @@ body {
   padding: clamp(62px, 8vw, 100px) 24px;
   text-align: center;
   background:
-    linear-gradient(rgba(0, 0, 0, .82), rgba(0, 0, 0, .82)),
+    linear-gradient(rgba(0, 0, 0, .68), rgba(0, 0, 0, .68)),
     url('../graficos/Rem.jpg') center / cover no-repeat;
 }
 .contact-section > p { max-width: 430px; margin: 0 auto 25px; }
@@ -909,12 +911,12 @@ body {
 .platform-actions a { text-align: center; }
 
 @media screen and (max-width: 700px) {
-  .edit-grid { grid-template-columns: 1fr; gap: 32px; }
+  .edit-grid { grid-template-columns: 1fr; gap: 26px; width: min(100%, 370px); margin-inline: auto; }
   .edits-section { padding: 30px 12px 55px; }
   .section-heading { margin-bottom: 18px; }
   .section-heading h2 { font-size: 2.1rem; }
   .edit-card-info { padding: 10px 8px 0; }
-  .edit-card-info h3 { font-size: 1.08rem; }
+  .edit-card-info h3 { font-size: .96rem; }
 }
 
 /* Compact first section: keeps the bio visible without a long empty video area. */

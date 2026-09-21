@@ -110,26 +110,26 @@ document.addEventListener('DOMContentLoaded', function () {
         var thumbnail = safeUrl(edit.thumbnail_url);
         var instagram = platformLink(edit.instagram_url, 'instagram');
         var youtube = platformLink(edit.youtube_url, 'youtube');
-        var missing = [];
-        if (!instagram) missing.push('Instagram');
-        if (!youtube) missing.push('YouTube');
-        var unavailable = missing.length === 2 ? 'No link available' : missing.join(' + ') + ' link not available';
-        return '<article class="edit-card" tabindex="0" role="button" aria-label="Show watch links">' +
+        var actions = instagram + youtube;
+        var rotation = Number(edit.thumbnail_rotation) || 0;
+        rotation = Math.max(-360, Math.min(360, rotation));
+        var isQuarterTurn = Math.abs(rotation % 180) === 90;
+        return '<article class="edit-card" tabindex="0" role="button" aria-label="Show watch links" data-has-links="' + Boolean(actions) + '">' +
           '<div class="edit-thumb">' +
-            (thumbnail ? '<img src="' + escapeHtml(thumbnail) + '" alt="" loading="lazy">' : '') +
-            '<div class="edit-actions"><div class="edit-action-icons">' + instagram + youtube + '</div><p class="no-link-message' + (missing.length ? '' : ' hidden') + '">' + unavailable + '</p></div>' +
+            (thumbnail ? '<img class="edit-thumb-image' + (isQuarterTurn ? ' rotated-portrait' : '') + '" src="' + escapeHtml(thumbnail) + '" alt="" loading="lazy" style="--thumbnail-rotation:' + rotation + 'deg">' : '') +
+            (actions ? '<div class="edit-actions"><div class="edit-action-icons">' + actions + '</div></div>' : '') +
           '</div>' +
           '<div class="edit-card-info"><h3>' + escapeHtml(edit.title) + '</h3></div>' +
         '</article>';
       }).join('');
-      pagination.innerHTML = Array.from({ length: totalPages }, function (_, index) {
+      pagination.innerHTML = totalPages > 1 ? Array.from({ length: totalPages }, function (_, index) {
         var number = index + 1;
         return '<button class="page-button' + (number === currentPage ? ' active' : '') + '" type="button" data-page="' + number + '">' + number + '</button>';
-      }).join('') + (totalPages > 1 ? '<button class="next-page" type="button" data-next="true">Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>' : '');
+      }).join('') + '<button class="next-page" type="button" data-next="true">Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>' : '';
     }
     function loadEdits() {
       if (!client) return;
-      client.from('edits').select('id,title,thumbnail_url,link_url,instagram_url,youtube_url,created_at')
+      client.from('edits').select('id,title,thumbnail_url,thumbnail_rotation,link_url,instagram_url,youtube_url,created_at')
         .eq('published', true).order('created_at', { ascending: false })
         .then(function (result) {
           if (result.error) { console.warn('Unable to load edits:', result.error.message); return; }
@@ -149,14 +149,14 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     grid.addEventListener('click', function (event) {
       var cardEl = event.target.closest('.edit-card');
-      if (!cardEl || event.target.closest('.edit-platform')) return;
+      if (!cardEl || cardEl.dataset.hasLinks !== 'true' || event.target.closest('.edit-platform')) return;
       grid.querySelectorAll('.edit-card.links-visible').forEach(function (openCard) {
         if (openCard !== cardEl) openCard.classList.remove('links-visible');
       });
       cardEl.classList.toggle('links-visible');
     });
     grid.addEventListener('keydown', function (event) {
-      if ((event.key === 'Enter' || event.key === ' ') && event.target.classList.contains('edit-card')) {
+      if ((event.key === 'Enter' || event.key === ' ') && event.target.classList.contains('edit-card') && event.target.dataset.hasLinks === 'true') {
         event.preventDefault();
         event.target.click();
       }
