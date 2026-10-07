@@ -1001,15 +1001,15 @@ body {
   grid-area: links;
   justify-content: center;
   margin-top: 4px;
-  transform: translateY(10px);
+  transform: translateY(7px);
 }
-#blurred-box .views { grid-area: views; margin-top: 9px; text-align: center; transform: none; }
+#blurred-box .views { grid-area: views; margin-top: 11px; text-align: center; transform: none; }
 #blurred-box .user-description {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  margin-top: -3px;
+  margin-top: 2px;
 }
 
 #blurred-box .user-description p {
