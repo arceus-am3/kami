@@ -999,7 +999,28 @@ body {
 #blurred-box .user-description { grid-area: bio; transform: none; }
 #blurred-box .links { grid-area: links; justify-content: center; margin-top: 4px; transform: none; }
 #blurred-box .views { grid-area: views; margin-top: 9px; text-align: center; transform: none; }
-#blurred-box .user-description p { padding: 0; border: 0; background: transparent; font-size: .98rem; line-height: 1.5; }
+#blurred-box .user-description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: -3px;
+}
+
+#blurred-box .user-description p {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: .98rem;
+  line-height: 1.35;
+}
+
+#blurred-box #user-description-2 {
+  font-size: .78rem;
+  color: rgba(255, 255, 255, 0.58);
+  letter-spacing: .04em;
+}
+
 #blurred-box .user-description:hover p { border: 0; background: transparent; }
 #blurred-box .views { font-size: .9rem; }
 
