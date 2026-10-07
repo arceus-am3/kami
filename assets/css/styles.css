@@ -997,7 +997,12 @@ body {
 #blurred-box img { width: 150px; height: 150px; }
 #blurred-box .name-row { grid-area: name; justify-content: flex-start; transform: none; }
 #blurred-box .user-description { grid-area: bio; transform: none; }
-#blurred-box .links { grid-area: links; justify-content: center; margin-top: 4px; transform: none; }
+#blurred-box .links {
+  grid-area: links;
+  justify-content: center;
+  margin-top: 4px;
+  transform: translateY(10px);
+}
 #blurred-box .views { grid-area: views; margin-top: 9px; text-align: center; transform: none; }
 #blurred-box .user-description {
   display: flex;
